@@ -1,8 +1,10 @@
 from TransportCompany import TransportCompany as T
 from Client import Client as clint
+from Vehicle import Vehicle as vh
 from tkinter import *
 from tkinter import ttk
 from Ship import Ship as sp
+from Van import Van as vn
 
 TC = T("ТК 'Железо-стале-шлако-блок'")
 
@@ -86,11 +88,11 @@ def clin():
         vip = False
     cln = clint(txt.get(), spin.get(), vip)
     TC.add_client(cln)
-    for i in TC.clients:
-        print(i.name)
-        print(selected.get())
-    tab1.update()
-    tab1.update_idletasks()
+    b = []
+    b.append(txt.get())
+    b.append(spin.get())
+    b.append(vip)
+    tree.insert("", END, values=b)
     txt.delete(0, END)
     spin.delete(0, END)
 
@@ -113,5 +115,42 @@ btn = Button(tab3, text="Добавить клиента",width=20, command=clin
 btn.grid(column=1, row=4)
 #третье конец
 
+#четвертое начало
+
+def veha():
+    if selected.get() == 1:
+        type_vh = "Корабль"
+        vhcl = sp(spin.get(), txt.get())
+    else:
+        type_vh = "Фура"
+    vhcl = vh(txt.get(), spin.get(), vip)
+    TC.add_vehicle(vhcl)
+
+    b = []
+    b.append(txt.get())
+    b.append(spin.get())
+    b.append(vip)
+    tree.insert("", END, values=b)
+    txt.delete(0, END)
+    spin.delete(0, END)
+
+lbl = Label(tab3, text="Впишите имя клиента")
+lbl.grid(column=0, row=0)
+
+txt = Entry(tab3,width=10)
+txt.grid(column=1, row=0)
+
+spin = Spinbox(tab3, from_=0, to=100, width=5)
+spin.grid(column=0, row=1)
+
+selected = IntVar()
+rad1 = Radiobutton(tab3, text='ВИП', value=1, variable=selected)
+rad2 = Radiobutton(tab3, text='Обычный клиент', value=2, variable=selected)
+rad1.grid(column=0, row=2)
+rad2.grid(column=1, row=2)
+
+btn = Button(tab3, text="Добавить клиента",width=20, command=clin)
+btn.grid(column=1, row=4)
+#четвертое конец
 
 window.mainloop()
